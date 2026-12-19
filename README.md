@@ -14,6 +14,7 @@ cd advanced-loop-system
 python3 scripts/install.py --target claude   # or cursor, codex, muse
 python3 -m unittest discover tests           # 9 tests, stdlib only
 python3 scripts/council_gate.py examples/item.example.json
+python3 scripts/benchmark.py                 # 16 labelled scenarios
 ```
 Then fill `templates/OWNER-FACTS.md` with verified facts only, start the loop keeper schedule, and run one item through the council checklist before any batch.
 
@@ -27,7 +28,9 @@ Then fill `templates/OWNER-FACTS.md` with verified facts only, start the loop ke
 - `lanes/`: one prompt file per lane. Give each lane to its own agent or chat.
 - `schedules/`: loop keeper, morning sweep, evening sweep, reply watch job definitions.
 - `metrics/METRICS.md`: reply rate, positive rate, gate stop rate, idle minutes, pending age, defined.
-- `examples/`: worked council verdicts and a loop keeper cycle.
+- `examples/`: worked council verdicts, a loop keeper cycle, eval prompts with expected behaviour.
+- `docs/NOVELTY.md`: honest audit of what is novel and what already exists elsewhere.
+- `docs/STATE-MACHINE.md`, `docs/SAFETY.md`, `docs/OBSERVABILITY.md`, `docs/RECOVERY.md`, `docs/EVALUATION.md`: invariants, authority and disclosure boundaries, signals, recovery playbook, benchmarks.
 - `LICENSE`: MIT. Publish it, fork it, sell support around it.
 
 ## Install on Muse
