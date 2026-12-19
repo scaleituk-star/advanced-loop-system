@@ -1,0 +1,6 @@
+{
+  "lanes": [
+    {"name": "outreach", "last_landing": "2026-01-01T09:00:00Z", "next_dispatch": "batch 12", "blocked": [], "pending_owner": []},
+    {"name": "email", "last_landing": "2026-01-01T09:05:00Z", "next_dispatch": "reply sweep", "blocked": [], "pending_owner": []}
+  ]
+}
