@@ -1,0 +1,18 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        run: python3 -m unittest discover tests -v
+      - name: Validate package
+        run: python3 scripts/validate_skill.py .
+      - name: Secret scan
+        run: python3 scripts/secret_scan.py SKILL.md README.md INSTALL.md lanes templates workflows examples metrics docs
+      - name: Benchmark
+        run: python3 scripts/benchmark.py
