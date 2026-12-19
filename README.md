@@ -21,3 +21,18 @@ Reusable autonomous operating system for any AI assistant or agent team. Run app
 Most agent setups are one prompt and hope. This is the missing operating layer: intelligence, gates, loops, recording, and results reporting, reusable on any AI.
 
 Star the repo if it saves you building this from scratch. Issues and pull requests welcome: new lanes, new platform install guides, sharper gates.
+
+## Install on Muse
+Copy this folder to `~/workspace/custom-skills/advanced-loop-system/` so `SKILL.md` sits inside it. Then say: "Use the advanced-loop-system skill. Set up my facts file, lanes, loop keeper and sweeps." Your Muse then runs the same system: parallel lanes, council gates, recording, results only reporting. Full steps for Muse, Claude, ChatGPT, Cursor, Codex, Gemini and generic agents are in INSTALL.md.
+
+## What it covers
+Applications, outreach and leads, email sorting and replies, WhatsApp, social content, research and grants, scheduling, and owner reporting. Intelligence layer, rules registry, learnings file, council checklist, dispatch discipline, loop keeper every five minutes, morning and evening sweeps.
+
+## Security
+No personal data and no secrets ship in this package. Secret scan before every push. Owner facts stay in the owner's own facts file, never in the public repo.
+
+## Benefit and making money
+Stars alone make no money. This repo is proof and reach: it shows a working system, brings users, issues and improvements, and strengthens job and client trust. Money routes around the free core: paid setup for businesses, custom lanes, monthly support retainer, premium templates pack. Free core brings people in, done-for-you setup is the paid offer.
+
+## Maintainer
+Maintained by Scale IT UK. Issues and pull requests welcome.
