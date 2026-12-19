@@ -1,7 +1,7 @@
 ---
 name: advanced-loop-system
-description: A complete autonomous operating system for an AI agent running many work lanes for one owner. Intelligence layer, council gates, loop keeper, dedup, reply handling, outreach, applications, content, reporting. Use with any AI assistant, agent framework, or team of agents.
-version: 1.0.0
+description: Run an AI agent team without duplicate sends, invented facts or silent blocks. Use when the owner says run my agent team, stop duplicate sends, set up a loop keeper, add a council gate, or run outreach, applications, email and content lanes in parallel with results only reporting. Works with any AI assistant or agent framework.
+version: 1.1.0
 license: MIT
 ---
 
@@ -225,5 +225,17 @@ Social, video, posts. One gate per channel.
 - Silent work the owner cannot see.
 - Routine reporting dressed as progress.
 - Re-raising handled or closed items.
+
+## 19. Runnable tools
+
+The gates are not only words. This package ships scripts, stdlib only:
+
+- `scripts/council_gate.py item.json --tracker tracker.md` validates one item against the council checks and exact dedup key. Exit 1 stops the item with reasons.
+- `scripts/loop_keeper.py lanes.json` flags idle lanes, missing next dispatch, blocked items and pending owner items.
+- `scripts/secret_scan.py` scans for secrets and personal data before every push.
+- `scripts/install.py --target claude|cursor|codex|muse` installs the skill, dry run supported.
+- `tests/` covers the gate, keeper and scanner. CI runs tests and scan on every push.
+
+Workflows in `workflows/` run lead to meeting, application pipeline and content pipeline end to end. `metrics/METRICS.md` defines reply rate, positive rate, gate stop rate, idle minutes and pending age. `docs/FAILURE-MODES.md` names every failure and the gate that stops it.
 
 Run the gates. Keep the lanes moving. Bring back results.
