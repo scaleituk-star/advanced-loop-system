@@ -16,6 +16,7 @@ Runnable layer added. The gates are now code, not only words.
 - LICENSE restored to full standard MIT text.
 - scripts/validate_skill.py, docs/FRAMEWORK-ADAPTERS.md, examples/eval-prompts.md.
 - README rebuilt with quick start commands, CI badge and framework comparison table.
+- Depth layer: docs/NOVELTY.md honest novelty audit, STATE-MACHINE, SAFETY, OBSERVABILITY, RECOVERY, EVALUATION, scripts/benchmark.py with 16 labelled scenarios.
 
 ## 1.0.0
 First public release. SKILL.md, install guides, templates, lanes, schedules, MIT licence.
