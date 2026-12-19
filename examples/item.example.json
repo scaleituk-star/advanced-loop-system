@@ -1,0 +1,15 @@
+{
+  "id": "lead-1",
+  "title": "Warm lead reply with call link",
+  "lane": "outreach",
+  "fit": true,
+  "facts_verified": true,
+  "route_live": true,
+  "document_ready": true,
+  "numbers_recorded": true,
+  "wording_exact": true,
+  "cost_free": true,
+  "visible": true,
+  "owner_dependency": false,
+  "dedup_key": "example-business|owner|example-town"
+}
