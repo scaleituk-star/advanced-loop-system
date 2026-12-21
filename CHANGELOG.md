@@ -1,22 +1,39 @@
 # Changelog
 
+## 1.2.0
+
+- Installable package: `pyproject.toml`, pip install, and the
+  `advanced-loop` command.
+- One-command demo and setup: quality gate pass, duplicate send
+  blocked, receipt recorded, starter records created.
+- Send Guard: claim ledger written before sending, exact-text
+  approval hash, receipt states, unverified outcome never resent,
+  tamper-evident audit log.
+- Platform adapters for Claude, Codex, Cursor and generic agents.
+- Plain-language naming throughout: quality gate, supervisor,
+  decision queue, lessons and verified facts. Scripts, templates
+  and JSON fields renamed to match (`quality_gate.py`,
+  `supervisor.py`, `duplicate_key`, `decision_needed`,
+  `last_completed`, `next_assignment`, `pending_decisions`).
+- Quickstart and Send Guard guides, runnable demo script.
+- 18 tests, benchmark 24 of 24 scenarios.
+
 ## 1.1.0
-Runnable layer added. The gates are now code, not only words.
-- scripts/council_gate.py: validates one item against council checks and exact dedup key.
-- scripts/loop_keeper.py: flags idle lanes, missing dispatch, blocked and pending owner items.
-- scripts/secret_scan.py: secret and personal data scan before every push.
-- scripts/install.py: installer for Claude, Cursor, Codex, Muse and generic targets.
-- tests/ plus GitHub Actions CI: tests and secret scan on every push.
-- workflows/: lead to meeting, application pipeline, content pipeline.
-- metrics/METRICS.md and templates/SCOREBOARD.md: defined metrics, weekly scoreboard.
-- docs/ARCHITECTURE.md with diagram, docs/FAILURE-MODES.md with the gate for every failure.
-- examples/: worked council verdicts, loop keeper cycle, sample item and lanes JSON.
-- SECURITY.md, ROADMAP.md, issue templates, real CONTRIBUTING checklist.
-- All 7 lane files rewritten with real lane depth, templates filled with status vocabulary and example rows, schedules with cron and job cards.
-- LICENSE restored to full standard MIT text.
-- scripts/validate_skill.py, docs/FRAMEWORK-ADAPTERS.md, examples/eval-prompts.md.
-- README rebuilt with quick start commands, CI badge and framework comparison table.
-- Depth layer: docs/NOVELTY.md honest novelty audit, STATE-MACHINE, SAFETY, OBSERVABILITY, RECOVERY, EVALUATION, scripts/benchmark.py with 16 labelled scenarios.
+
+- Quality gate and supervisor as runnable scripts.
+- Secret and personal-data scan before publishing, enforced in CI.
+- Installer for Claude, Cursor, Codex, Muse and generic targets.
+- Example workstreams, workflows, schedules and metrics with
+  defined terms.
+- Architecture, failure modes, positioning, item states, safety,
+  signals, recovery and evaluation guides.
+- Benchmark with 16 labelled scenarios, tests and GitHub Actions
+  CI.
+- Security policy, roadmap, issue templates and contributing
+  checklist.
+- Full MIT licence text.
 
 ## 1.0.0
-First public release. SKILL.md, install guides, templates, lanes, schedules, MIT licence.
+
+First public release: skill instructions, install guides,
+templates, example workstreams, schedules, MIT licence.

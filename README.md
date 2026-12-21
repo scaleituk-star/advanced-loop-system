@@ -1,61 +1,135 @@
 # Advanced Loop System
 
-Reusable autonomous operating system for any AI assistant or agent team. Run applications, outreach, leads, email, content, WhatsApp, research and reporting the way a full operator team runs them: parallel lanes, council gates, loop keeper, intelligence layer, results only reporting.
+An operating system for AI agent teams, usable with any assistant
+or agent framework.
+
+Agent frameworks run steps. This system controls what may go out,
+who owns it, what proof is required, and what the person in charge
+needs to see. It stops the failures that make agent teams
+unreliable in real work: duplicate sends, invented facts, blocked
+tasks sitting silent, and routine activity reported as progress.
+
+Terms used in this package:
+
+- **Workstream** (called a lane in the tools): one stream of work
+  with one owner.
+- **Quality gate:** an ordered check every item passes before it
+  goes out. A failed check stops that item only.
+- **Supervisor:** a scheduled check that finds stalled or blocked
+  work and restarts it, or parks it with a reason and retry time.
+- **Duplicate check:** matching an item by its exact key (company,
+  role and location, or unique ID) against the tracker, sent mail
+  and shared sheets, so the same work is never done twice.
+- **Decision queue:** where results and decisions wait for the
+  person in charge, complete with context.
 
 [![CI](https://github.com/scaleituk-star/advanced-loop-system/actions/workflows/ci.yml/badge.svg)](https://github.com/scaleituk-star/advanced-loop-system/actions/workflows/ci.yml)
 
-## Why this exists
-Most agent setups are one prompt and hope. They duplicate work, invent facts, and let blocked tasks sit silent. This is the missing operating layer: verified facts, a gate before anything goes out, a keeper that unsticks every lane, recording, and results only reporting. Reusable on any AI. Architecture in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), every failure mode and its gate in [docs/FAILURE-MODES.md](docs/FAILURE-MODES.md).
-
 ## Quick start
+
+Two minutes, no setup:
+
 ```bash
-git clone https://github.com/scaleituk-star/advanced-loop-system.git
-cd advanced-loop-system
-python3 scripts/install.py --target claude   # or cursor, codex, muse
-python3 -m unittest discover tests           # 9 tests, stdlib only
-python3 scripts/council_gate.py examples/item.example.json
-python3 scripts/benchmark.py                 # 16 labelled scenarios
+pip install .
+advanced-loop demo
 ```
-Then fill `templates/OWNER-FACTS.md` with verified facts only, start the loop keeper schedule, and run one item through the council checklist before any batch.
+
+The demo runs an item through the quality gate, blocks a duplicate
+send, and records a receipt. Then set up your own records:
+
+```bash
+advanced-loop init .advanced-loop
+advanced-loop adapter claude .   # or codex, cursor, generic
+advanced-loop gate .advanced-loop/item.example.json
+advanced-loop supervisor .advanced-loop/lanes.json
+```
+
+Fill in `VERIFIED-FACTS.md` with checked facts only. Claim every
+send before sending it. Full guide:
+[docs/QUICKSTART.md](docs/QUICKSTART.md). Without pip,
+`python3 examples/run_demo.py` runs the same demo from a clone.
+
+## Send Guard
+
+Send Guard stops duplicate messages across agents and channels.
+Before sending, an agent claims the message in a tamper-evident
+ledger: exact key, channel, recipient, content hash and owner. A
+duplicate key, or the same channel, recipient and content, is
+blocked whoever asks. After sending, the receipt is recorded. An
+unclear outcome is marked unverified and reconciled against sent
+mail, never resent blind.
+
+```bash
+advanced-loop send claim --key lead-1 --channel email \
+  --recipient owner@example.com --content "Exact approved text" \
+  --owner agent-a --approved-text "Exact approved text"
+advanced-loop send receipt --key lead-1 --receipt sent-folder-id
+```
+
+Details: [docs/SEND-GUARD.md](docs/SEND-GUARD.md).
 
 ## What is inside
-- `SKILL.md`: the master skill, 19 sections. Install this first.
-- `INSTALL.md`: install steps for Muse, ChatGPT, Claude, Cursor, Codex, Gemini, and generic agents.
-- `scripts/`: council gate validator, loop keeper checker, secret scan, installer. Python stdlib only, no dependencies.
-- `tests/` and CI: gate, keeper and scanner covered on every push.
-- `workflows/`: lead to meeting, application pipeline, content pipeline, end to end.
-- `templates/`: facts file, rules registry, learnings, tracker, ledger, dispatch record, council checklist, weekly scoreboard.
-- `lanes/`: one prompt file per lane. Give each lane to its own agent or chat.
-- `schedules/`: loop keeper, morning sweep, evening sweep, reply watch job definitions.
-- `metrics/METRICS.md`: reply rate, positive rate, gate stop rate, idle minutes, pending age, defined.
-- `examples/`: worked council verdicts, a loop keeper cycle, eval prompts with expected behaviour.
-- `docs/NOVELTY.md`: honest audit of what is novel and what already exists elsewhere.
-- `docs/STATE-MACHINE.md`, `docs/SAFETY.md`, `docs/OBSERVABILITY.md`, `docs/RECOVERY.md`, `docs/EVALUATION.md`: invariants, authority and disclosure boundaries, signals, recovery playbook, benchmarks.
-- `LICENSE`: MIT. Publish it, fork it, sell support around it.
 
-## Install on Muse
-Copy this folder to `~/workspace/custom-skills/advanced-loop-system/` so `SKILL.md` sits inside it. Then say: "Use the advanced-loop-system skill. Set up my facts file, lanes, loop keeper and sweeps." Your Muse then runs the same system: parallel lanes, council gates, recording, results only reporting. Full steps for Muse, Claude, ChatGPT, Cursor, Codex, Gemini and generic agents are in INSTALL.md.
+- `SKILL.md`: the operating instructions for an agent. Start here.
+- `INSTALL.md`: setup for Muse, ChatGPT, Claude, Cursor, Codex,
+  Gemini and generic agents.
+- `src/advanced_loop/`: the pip package and `advanced-loop`
+  command (init, demo, gate, supervisor, send, adapter). Python
+  standard library only, no dependencies.
+- `scripts/`: quality gate, supervisor check, secret scan and
+  installer, runnable without installing the package.
+- `lanes/`: example workstreams (outreach, email, applications,
+  content, research, messaging, supervisor). Give each one to its
+  own agent and adapt it.
+- `workflows/`: lead to meeting, applications and content, end to
+  end.
+- `templates/`: verified facts, rules, lessons, tracker, reply
+  ledger, assignment record, quality checklist, weekly scoreboard.
+- `schedules/`: supervisor, inbox checks and reply watch.
+- `metrics/METRICS.md`: reply rate, positive rate, quality-gate
+  stop rate, idle minutes and pending age, defined.
+- `examples/`: quality gate examples, a supervisor cycle, and
+  evaluation prompts with expected behaviour.
+- `docs/`: architecture, failure modes, positioning against agent
+  frameworks, item states, safety boundaries, signals, recovery
+  and evaluation.
+- `tests/` and CI: gate, supervisor, Send Guard and secret scan
+  covered on every change.
 
 ## What it covers
-Applications, outreach and leads, email sorting and replies, WhatsApp, social content, research and grants, scheduling, and owner reporting. Intelligence layer, rules registry, learnings file, council checklist, dispatch discipline, loop keeper every five minutes, morning and evening sweeps.
+
+Outreach and leads, email and replies, applications and
+submissions, content, research, messaging, scheduling and
+reporting. Each workstream runs in parallel under the same rules:
+verified facts, one owner per item, quality gate before anything
+goes out, supervisor keeping work moving, and results and
+decisions reported to the person in charge.
 
 ## Operating layer, not another framework
-LangGraph, CrewAI and the OpenAI Agents SDK run steps. This system decides whether a step may run at all, with what proof, and what the owner hears. Mapping in [docs/FRAMEWORK-ADAPTERS.md](docs/FRAMEWORK-ADAPTERS.md).
+
+LangGraph, CrewAI and the OpenAI Agents SDK run steps. This system
+decides whether a step may run at all, with what proof, and what
+the person in charge sees. Mapping:
+[docs/FRAMEWORK-ADAPTERS.md](docs/FRAMEWORK-ADAPTERS.md).
 
 |  | One prompt | Agent framework | Advanced Loop System |
 |---|---|---|---|
-| Duplicate sends | Common | Possible | Exact dedup key, sent checks, one owner |
-| Invented facts | Common | Guardrails help | Facts file only, gate stops the item |
-| Blocked work | Silent | Retries | Loop keeper unsticks or parks with reason |
-| Owner reporting | Noise or nothing | Logs and traces | Results and decisions only |
+| Duplicate sends | Common | Possible | Exact duplicate key, send claim, one owner |
+| Invented facts | Common | Guardrails help | Verified-facts file only, gate stops the item |
+| Blocked work | Silent | Retries | Supervisor restarts or parks with reason |
+| Reporting | Noise or nothing | Logs and traces | Results and decisions only |
 
 ## Security
-No personal data and no secrets ship in this package. Secret scan before every push, enforced in CI. Owner facts stay in the owner's own facts file, never in the public repo. See SECURITY.md.
 
-## Benefit and making money
-Stars alone make no money. This repo is proof and reach: it shows a working system, brings users, issues and improvements, and strengthens job and client trust. Money routes around the free core: paid setup for businesses, custom lanes, monthly support retainer, premium templates pack. Free core brings people in, done-for-you setup is the paid offer.
+No personal data and no secrets ship in this package. A secret scan
+runs before publishing and in CI. Your facts stay in your own
+verified-facts file, never in a public repository. See
+[SECURITY.md](SECURITY.md).
 
 ## Maintainer
-Maintained by Scale IT UK. Issues and pull requests welcome: new lanes, new platform install guides, sharper gates.
 
-Star the repo if it saves you building this from scratch.
+Maintained by Scale IT UK. Issues and pull requests welcome:
+worked workstream examples, platform setup guides and better
+checks. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+MIT licence. See [LICENSE](LICENSE).

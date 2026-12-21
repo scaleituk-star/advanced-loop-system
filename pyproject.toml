@@ -1,0 +1,15 @@
+[build-system]
+requires=["setuptools>=61"]
+build-backend="setuptools.build_meta"
+[project]
+name="advanced-loop-system"
+version="1.2.0"
+description="Operating layer for AI agent teams: quality gate, supervisor, send guard claim ledger with receipts."
+readme="README.md"
+license={text="MIT"}
+requires-python=">=3.9"
+keywords=["ai-agents","agent-skills","automation","duplicate check","send-guard"]
+[project.scripts]
+advanced-loop="advanced_loop.cli:main"
+[tool.setuptools.packages.find]
+where=["src"]
