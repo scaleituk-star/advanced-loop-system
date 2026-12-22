@@ -1,22 +1,44 @@
-# Evaluation and benchmarks
+# Evaluation
 
-Claims need measurements. This package ships a deterministic benchmark for its runnable layer and an eval prompt set for model behaviour.
+Claims need measurements. This package ships a deterministic
+benchmark for its code and an evaluation prompt set for model
+behaviour.
 
-## Deterministic benchmark
-Run: `python3 scripts/benchmark.py`
+## Benchmark
 
-It exercises the council gate, loop keeper and secret scanner against labelled scenarios: clean pass, each gate failure class, duplicate detection, idle lane, pending owner funnel, secret patterns. Output is pass count, failures by name, and runtime. A release is not ready unless the benchmark is green and unit tests pass.
+Run `python3 scripts/benchmark.py`.
 
-## Model behaviour eval
-`examples/eval-prompts.md` holds ten prompts with expected behaviour: should-stop, should-send, should-escalate. Score a model or agent setup by running each prompt in a fresh session with SKILL.md loaded and marking behaviour against the expected line. Publish the score with model name and date. Below 8 of 10, the setup is not running this system, whatever it claims.
+It exercises the quality gate, supervisor and secret scanner
+against labelled scenarios: clean pass, each check failure class,
+duplicate detection, idle workstream, decision queue and secret
+patterns. Output is the pass count, failures by name and runtime.
+A release is not ready unless the benchmark and unit tests pass.
 
-## Lane benchmarks, weekly
-Definitions in metrics/METRICS.md. The numbers that decide:
-- Reply rate and positive rate per lane. Volume is not a metric.
-- Gate stop rate by check. Rising stops mean sourcing or drafting is degrading.
-- Duplicate catches reaching outside: target zero, always.
-- Idle lane minutes and oldest pending age: keeper and funnel health.
+## Model behaviour
+
+`examples/eval-prompts.md` holds ten prompts with expected
+behaviour: stop, send, or escalate. Score a model or agent setup
+by running each prompt in a fresh session with `SKILL.md` loaded
+and marking behaviour against the expected line. Publish the score
+with model name and date. Below 8 of 10, the setup is not running
+this system.
+
+## Weekly workstream measures
+
+Definitions are in `metrics/METRICS.md`. The numbers that decide:
+
+- Reply rate and positive rate per workstream. Volume alone is
+  not a result.
+- Quality-gate stops by check. Rising stops mean sourcing or
+  drafting is getting weaker.
+- Duplicates reaching the outside: target zero, always.
+- Idle minutes and oldest pending decision: supervisor and
+  decision-queue health.
 - Recording completeness: target 100 percent.
 
-## Honest limits
-The benchmark proves the scripts behave. The eval prompts sample model behaviour, they do not certify it. Lane metrics prove outcomes for one owner and one market; they do not transfer as promises to another.
+## Limits
+
+The benchmark proves the scripts behave as designed. The
+evaluation prompts sample model behaviour; they do not certify it.
+Workstream metrics describe one operation and one market. They do
+not transfer as promises to another.

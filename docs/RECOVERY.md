@@ -1,32 +1,32 @@
 # Recovery playbook
 
-Assume crashes, timeouts, rate limits and half-finished sends. Recovery is designed, not improvised.
+Plan for crashes, timeouts, rate limits and half-finished sends.
 
 ## Interrupted action, unknown outcome
 1. Do not repeat it. First establish whether it took effect: sent folder, tracker, receipt, live page.
-2. Effect confirmed: record it, continue from the next dispatch.
-3. No effect: rerun once through the council gate.
-4. Still unknown: mark unverified, funnel to owner with evidence. Never blind resend.
+2. Effect confirmed: record it, continue from the next assignment.
+3. No effect: rerun once through the quality gate.
+4. Still unknown: mark unverified and send it to the decision queue with the evidence. Never resend blind.
 
-## Lane crash or dead worker
-- Loop keeper detects idle over sixty minutes or missing next dispatch.
-- Read the dispatch record and tracker to find the last confirmed landing.
-- Fresh dispatch from that point, one owner, dedup rechecked. The crash creates no duplicate because dispatch was written first.
+## Workstream crash or stopped worker
+- The supervisor detects idle over sixty minutes or missing next assignment.
+- Read the assignment record and tracker to find the last confirmed result.
+- Write a new assignment from that point, one owner, duplicate check rechecked. The written assignment prevents duplicate work after a crash.
 
 ## Rate limit or platform warning
 - Stop sends on that line at once. Park remaining items with reason and earliest safe retry.
 - When the window has clearly passed, one test send, verify, then resume paced.
-- Fallback sender only after one verified test send. Same signature, same checks.
+- A fallback sender is used only after one verified test send, with the same checks.
 
 ## Bad rule or wrong fact propagated
-- Correct the registry or facts file first, mark the old line superseded.
-- Push the correction to every lane, tracker header, template and scheduled job in the same run.
-- Search for artefacts created under the wrong rule. Fix or withdraw them, record what changed, report once.
+- Correct the rules or verified-facts file first, and mark the old rule replaced.
+- Update every workstream instruction, tracker header, template and scheduled job in the same session.
+- Search for examples created under the wrong rule. Fix or withdraw them, record what changed, report once.
 
 ## Secret or personal data pushed
-- Rotate the secret first, remove from repo second, discuss third. History rewrite alone is not rotation.
-- Run the secret scan, find how the gate missed it, add the pattern, record the learning.
+- Rotate the secret first, then remove it from the repository. Rewriting history alone is not rotation.
+- Run the secret scan, find how the check missed it, add the pattern, and record the lesson.
 
 ## Schedule failure
-- Inspect saved status and last result. Repair inside scope or disable and report.
-- A schedule is not proof of delivery. Verify the artefact the job was meant to produce.
+- Inspect the saved status and last result. Repair it or disable it and report.
+- A schedule is not proof of delivery. Verify the result the job was meant to produce.

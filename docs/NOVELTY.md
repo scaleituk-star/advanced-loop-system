@@ -1,23 +1,47 @@
-# Novelty audit: what is new, what already exists
+# Positioning: what this system adds
 
-Honest council verdict, kept in the repo so the claim can be checked. Promotion may only claim the left column.
+Agent frameworks already handle execution well. This system adds
+the operating discipline around execution: what may go out, with
+what proof, owned by whom, and what the person in charge sees.
 
-## Already exists elsewhere, do not claim as novel
-- Parallel agents and supervisor patterns: every framework and skills list has them.
-- Human approval before a tool call: LangGraph interrupt, OpenAI Agents SDK needs_approval, CrewAI human feedback.
-- Guardrails and output checks: framework native.
-- Checkpointing, tracing, eval harnesses: framework native, stronger there than here.
-- Templates named tracker, ledger, checklist: generic operations practice.
-- Per-platform install instructions: standard skills ecosystem practice.
+## Established patterns it builds on
+- Parallel agents and supervisors: standard in every framework.
+- Human approval before a tool call: LangGraph interrupts, OpenAI
+  Agents SDK approval flags, CrewAI human feedback.
+- Guardrails, output checks, checkpointing, tracing and evaluation
+  tools: built into frameworks, and stronger there than here.
+- Trackers, ledgers and checklists: standard operations practice.
 
-## Novel or differentiated here
-1. **Council gate semantics.** An ordered ten-check sequence where any failure stops that item only and the line keeps moving, including live route plus live posting verification in the same run as submission. Frameworks pause a run; this decides whether an item may exist in the queue at all.
-2. **Exact-item dedup across surfaces.** Identity is company plus role plus location or ID, never title alone, checked across tracker, sent mail, drafts and shared sheets, with a claim-row-with-name-and-time protocol so two agents or two people never work one item.
-3. **Write-first dispatch.** The dispatch record is written before work starts because an unrecorded dispatch is duplicated by the next run. Paired with a no-idle-lane rule: every landing writes the next dispatch, sixty idle minutes forces a fresh dispatch that run.
-4. **Pending funnel contract.** Owner decisions arrive finished with context and yes or no consequences, approval given anywhere counts everywhere, and approval cards are batched so one tap never stalls a lane.
-5. **Learnings with teeth.** A learning counts only when a named gate stops the repeat. A second same failure is classified as a gate failure, not bad luck.
-6. **Rate-limit and drop discipline.** Limits stop sends with a parked retry time and one test send; failed, blocked or video-requiring items are dropped and scrubbed the same day; ambiguous submission means unverified and never blind resent.
-7. **Results-only reporting as a filter.** Routine counts are defined as not good news. The owner surface carries replies, meetings, wins and decisions only, with pending age measured.
+## What is different here
+1. **Ordered quality gate.** Ten checks in a fixed order. Any
+   failure stops that item only, and other work continues. The
+   route and the live page are verified in the same session as
+   submission, so a queue entry is never assumed ready.
+2. **Exact duplicate check across every surface.** Identity is
+   company, role and location, or a unique ID, never title alone.
+   It is checked against the tracker, sent mail, drafts and shared
+   sheets, with a name-and-time claim so two agents never work the
+   same item.
+3. **Assignment written before work starts.** Unrecorded work is
+   what the next run duplicates. Finishing a task writes the next
+   assignment, and an hour idle forces a new assignment or a
+   recorded reason.
+4. **Decision queue.** Decisions arrive complete, with context and
+   what yes and no each mean. Approvals are batched, an approval
+   given once counts everywhere, and nothing pending stays buried
+   in a workstream.
+5. **Lessons must become checks.** A lesson counts only when a
+   named check prevents the repeat. The same failure twice is a
+   missing check, fixed that day.
+6. **Rate limits and unclear outcomes.** A limit stops sends,
+   parks the rest with a retry time, and resumes with one test
+   send. An unclear submission result is unverified and is never
+   resent blind.
+7. **Reporting filter.** Routine counts are not reported as
+   progress. The person in charge sees replies, meetings, wins
+   and decisions, with pending age measured.
 
-## The claim that survives audit
-An operating layer for a person's whole agent-run operation, above any runtime: what may go out, with what proof, owned by whom, recovered how, and what the owner hears. Not a framework, not a prompt pack.
+## In one line
+An operating layer above any agent runtime: what may go out, with
+what proof, owned by whom, recovered how, and what the person in
+charge sees.
