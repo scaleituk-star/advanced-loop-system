@@ -3,6 +3,8 @@
 An operating system for AI agent teams, usable with any assistant
 or agent framework.
 
+![Advanced Loop System demo: quality gate passes, duplicate send blocked, receipt recorded](assets/demo.gif)
+
 Agent frameworks run steps. This system controls what may go out,
 who owns it, what proof is required, and what the person in charge
 needs to see. It stops the failures that make agent teams
